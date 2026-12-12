@@ -141,7 +141,6 @@ function displayProducts() {
     art.className = `product-art tone-${index % 6}`;
     art.tabIndex = 0;
     art.setAttribute("role", "button");
-    art.setAttribute("aria-label", `View details for ${product.name}`);
 
     const emoji = document.createElement("span");
     emoji.className = "product-emoji";
@@ -151,6 +150,11 @@ function displayProducts() {
     const tag = document.createElement("span");
     tag.className = "product-tag";
     tag.textContent = product.stock > 0 ? "IN STOCK" : "SOLD OUT";
+
+    art.setAttribute(
+      "aria-label",
+      `${emoji.textContent} ${tag.textContent} View details for ${product.name}`
+    );
 
     art.append(emoji, tag);
     art.addEventListener("click", () => openProduct(product));
@@ -222,20 +226,20 @@ function updateAddButton(button, product) {
     button.textContent = "Out of stock";
     button.disabled = true;
     button.classList.remove("added-to-cart");
-    button.setAttribute("aria-label", `${product.name} is out of stock`);
+    button.setAttribute("aria-label", `Out of stock ${product.name}`);
   } else if (item) {
     button.textContent = `✓ Added to Cart (${item.quantity})`;
     button.disabled = false;
     button.classList.add("added-to-cart");
     button.setAttribute(
       "aria-label",
-      `${product.name} is in your cart, quantity ${item.quantity}`
+      `✓ Added to Cart (${item.quantity}) ${product.name}`
     );
   } else {
     button.textContent = "＋ Add to cart";
     button.disabled = false;
     button.classList.remove("added-to-cart");
-    button.setAttribute("aria-label", `Add ${product.name} to cart`);
+    button.setAttribute("aria-label", `＋ Add to cart ${product.name}`);
   }
 }
 
