@@ -1,0 +1,17 @@
+services:
+  web:
+    image: node:22-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      PORT: "3000"
+      MONGODB_URI: mongodb://mongo:27017/codealpha-ecommercestore
+    command: sh -c "npm install && npm start"
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:7
+    tmpfs:
+      - /data/db
